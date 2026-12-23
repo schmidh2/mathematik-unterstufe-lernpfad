@@ -1,0 +1,27 @@
+name: Fork-Meldung
+
+# Legt einen Eintrag (Issue) an, sobald jemand dieses Repo kopiert. GitHub benachrichtigt darüber den Besitzer.
+# Mit "Run workflow" (Actions) lässt sich die Meldung testen.
+on:
+  fork:
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  melden:
+    if: github.repository_owner == 'schmidh2'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Meldung anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BESITZER: ${{ github.repository_owner }}
+          WER: ${{ github.event.forkee.owner.login || 'Testlauf' }}
+          KOPIE: ${{ github.event.forkee.html_url || 'keine, das ist nur ein Test' }}
+        run: |
+          gh issue create --repo "$REPO" \
+            --title "Neue Kopie (Fork): $WER" \
+            --body "@$BESITZER Kopie dieses Repos: $KOPIE"

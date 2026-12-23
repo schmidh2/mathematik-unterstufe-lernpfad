@@ -1,0 +1,50 @@
+Object.assign(BY.m07, {
+inhalt: [
+['Lösungen sind Zahlenpaare', P('Die Gleichung 2x + y = 7 hat <strong>zwei</strong> Variablen. Eine Lösung ist ein Paar (x | y), das beim Einsetzen eine wahre Aussage ergibt: (1 | 5), denn 2 · 1 + 5 = 7. Aber auch (2 | 3), (3 | 1), (0 | 7) passen. Es gibt unendlich viele Lösungen.') + tab([['x', '0', '1', '2', '3', '4'], ['y = 7 − 2x', '7', '5', '3', '1', '−1']])],
+['Alle Lösungen bilden eine Gerade', P('Formst du nach y um (y = −2x + 7) und zeichnest die Paare als Punkte, liegen sie auf einer Geraden. Jeder Punkt der Geraden ist eine Lösung, jeder Punkt daneben nicht.') + svgKS({ x: [-1, 5], y: [-2, 8], f: [x => 7 - 2 * x], pts: [[1, 5, '(1|5)'], [3, 1, '(3|1)']] })],
+['Besondere Fälle', ul(['y = 3 (oder 0·x + y = 3): waagrechte Gerade.', 'x = 2: senkrechte Gerade, sie ist kein Funktionsgraph.', 'Die allgemeine Form a·x + b·y = c mit nicht beiden a, b gleich 0 ergibt immer eine Gerade.'])]
+],
+merke: ul(['Lösung = Zahlenpaar (x | y).', 'Unendlich viele Lösungen, als Gerade darstellbar.', 'Zum Zeichnen reichen zwei Punkte, ein dritter ist die Kontrolle.', 'Einsetzen zeigt, ob ein Punkt dazugehört.']),
+fehler: P('x und y werden beim Einsetzen vertauscht. Im Paar (2 | 3) ist x = 2 und y = 3, immer zuerst x.'),
+eltern: 'Lassen Sie drei Lösungspaare nennen und jedes durch Einsetzen begründen.',
+karten: [['Eine Lösung von x + y = 10 ist …', '(4 | 6)'], ['Wie viele Lösungen hat x + 2y = 4?', 'unendlich viele'], ['Graph aller Lösungen ist eine …', 'Gerade'], ['Die erste Zahl im Paar gehört zu …', 'x'], ['Die waagrechte Achse heißt …', 'x-Achse'], ['Die senkrechte Achse heißt …', 'y-Achse'], ['y = 4 ist im Koordinatensystem eine … Gerade', 'waagrechte'], ['x = −1 ist eine … Gerade', 'senkrechte'], ['Der Punkt (0 | 0) heißt …', 'Ursprung'], ['Der Schnitt mit der y-Achse hat x = ?', '0']],
+pool: [
+N('3x + y = 11. Wie groß ist y für x = 2?', 5, '6 + y = 11.'),
+N('x − 2y = 8. Wie groß ist x für y = 3?', 14, 'x − 6 = 8.'),
+N('2x + 5y = 20. Wie groß ist y für x = 0?', 4, '5y = 20.'),
+N('2x + 5y = 20. Wie groß ist x für y = 0?', 10, '2x = 20.'),
+N('4x − y = 6. Wie groß ist x, wenn y = 10?', 4, '4x = 16.'),
+A('Welches Paar löst x + 3y = 9?', ['(3 | 2)', '(2 | 3)', '(9 | 1)', '(1 | 3)'], '3 + 3·2 = 9.'),
+A('Welches Paar löst 2x − y = 1?', ['(3 | 5)', '(5 | 3)', '(1 | 2)', '(0 | 1)'], '6 − 5 = 1.'),
+A('Welche Gleichung hat die Lösung (−1 | 4)?', ['y = x + 5', 'y = x − 5', 'x + y = 5', '4x − y = 0'], '−1 + 5 = 4.'),
+T('Forme 6x + 2y = 10 nach y um: y = …', '-3x+5', '2y = 10 − 6x, dann : 2.', { q: '(10-6x)/2' }),
+T('Forme x − y = 4 nach y um: y = …', 'x-4', '−y = 4 − x, dann · (−1).', { q: 'x-4' }),
+T('Forme 3x + 4y = 12 nach y um: y = …', '-3x/4+3', '4y = 12 − 3x.', { q: '(12-3x)/4' }),
+W('(2 | 1) ist eine Lösung von 3x − 2y = 4.', true, '6 − 2 = 4.'),
+W('(1 | 2) ist eine Lösung von 3x − 2y = 4.', false, '3 − 4 = −1.'),
+W('Eine lineare Gleichung mit zwei Variablen hat höchstens eine Lösung.', false, 'Sie hat unendlich viele.'),
+W('Der Graph von x = 3 ist eine senkrechte Gerade.', true, 'Alle Punkte mit x = 3.'),
+N('In der Sternwarte kostet eine Postkarte 2 €, ein Anstecker 5 €. Lea zahlt 26 € und nimmt 4 Anstecker. Wie viele Postkarten?', 3, '2p + 20 = 26.'),
+A('Ein kleiner Pflasterstein wiegt 3 kg, ein großer 4 kg. Welche Gleichung beschreibt eine Ladung von 24 kg mit a kleinen und b großen Steinen?', ['3a + 4b = 24', '3a · 4b = 24', 'a + b = 24', '4a + 3b = 7'], 'Anzahl mal Masse, addiert.'),
+N('Aus welcher Höhe schneidet die Gerade 2x + y = 9 die y-Achse (y-Wert)?', 9, 'x = 0 setzen.'),
+N('An welcher Stelle schneidet 2x + y = 9 die x-Achse (x-Wert)?', 4.5, 'y = 0 setzen.'),
+Z('Welche Punkte liegen auf welcher Geraden?', ['y = x + 1', 'y = 2x', 'y = 4 − x'], [['(2 | 3)', 0], ['(3 | 6)', 1], ['(1 | 3)', 2], ['(−1 | 0)', 0], ['(0 | 0)', 1], ['(5 | −1)', 2]], 'Einsetzen.'),
+K('Klicke alle Lösungen von x + y = 5 an.', [['(2 | 3)', true], ['(5 | 0)', true], ['(6 | −1)', true], ['(3 | 3)', false], ['(−2 | 7)', true], ['(1 | 5)', false]], 'Die Summe muss 5 sein.'),
+S('Wie zeichnet man die Gerade 2x + 3y = 12?', ['x = 0 setzen: Punkt (0 | 4)', 'y = 0 setzen: Punkt (6 | 0)', 'Punkte eintragen und mit dem Lineal verbinden', 'Kontrolle mit (3 | 2)'], 'Zwei Punkte zeichnen, ein dritter prüft.'),
+O('Gib drei Lösungen von x + 2y = 8 an und erkläre, wie du sie gefunden hast.', P('Man wählt einen Wert für y und rechnet x aus: y = 0 ergibt (8 | 0), y = 1 ergibt (6 | 1), y = 4 ergibt (0 | 4). Alle liegen auf der Geraden y = 4 − x/2.'), ['drei richtige Paare', 'Verfahren: einen Wert wählen, den anderen ausrechnen'], { vars: ['x', 'y'] }),
+Gr('Zeichne die Lösungen von y = 2x − 1 als Gerade ein.', [{ name: 'g', k: 2, d: -1 }]),
+Gr('Zeichne die Lösungen von x + y = 4 als Gerade ein.', [{ name: 'g', k: -1, d: 4 }]),
+Gr('Zeichne die Lösungen von 2x − y = 3 als Gerade ein.', [{ name: 'g', k: 2, d: -3 }]),
+Gr('Zeichne die Lösungen von x + 2y = 6 als Gerade ein.', [{ name: 'g', k: -0.5, d: 3 }]),
+Gr('Zeichne alle Punkte mit y = 3 ein.', [{ name: 'g', k: 0, d: 3 }]),
+Gr('Zeichne alle Punkte mit x = −2 ein.', [{ name: 'g', senk: -2 }]),
+Gr('Zeichne die Lösungen von 3x + y = 2 als Gerade ein.', [{ name: 'g', k: -3, d: 2 }]),
+Gr('Zeichne die Lösungen von x − 2y = 2 als Gerade ein.', [{ name: 'g', k: 0.5, d: -1 }])
+],
+gen: [
+Gg('Lösungsgerade zeichnen', () => { const k = zpick([-2, -1, 1, 2, .5, -.5]), d = zi(-3, 3), f = Math.abs(k) < 1 ? 2 : 1; return Gr(`Zeichne die Lösungen von ${poly([[-k * f, 'x'], [f, 'y']])} = ${fz(d * f)} als Gerade ein.`, [{ name: 'g', k, d }]); }),
+G('y ausrechnen', () => { const a = znz(-5, 5), b = znz(-4, 4), x = zi(-5, 5), y = zi(-6, 6), c = a * x + b * y; return N(`${poly([[a, 'x'], [b, 'y']])} = ${fz(c)}. Wie groß ist y für x = ${fz(x)}?`, y, '', { chk: () => a * x + b * y === c, s: [`Einsetzen: ${fz(a * x)} ${vz(b, 'y')} = ${fz(c)}`, `${erst(b, 'y')} = ${fz(c - a * x)}`, `y = ${fz(y)}`] }); }),
+G('Liegt der Punkt auf der Geraden?', () => { const k = znz(-3, 3), d = zi(-4, 4), x = zi(-3, 3), on = Math.random() < .5, y = k * x + d + (on ? 0 : znz(-2, 2)); return A(`Liegt der Punkt (${fz(x)} | ${fz(y)}) auf y = ${poly([[k, 'x'], [d, '']])}?`, on ? ['Ja', 'Nein'] : ['Nein', 'Ja'], `Einsetzen: ${k} · ${kl(x)} ${vz(d)} = ${fz(k * x + d)}.`, { fix: false }); }),
+G('Nach y umformen', () => { const b = zi(2, 4), k = znz(-4, 4), d = znz(-6, 6); return T(`Forme ${poly([[-k * b, 'x'], [b, 'y']])} = ${fz(d * b)} nach y um: y = …`, poly([[k, 'x'], [d, '']]).replace(/\s/g, ''), '', { q: poly([[k, 'x'], [d, '']]), s: [`${erst(b, 'y')} = ${poly([[k * b, 'x'], [d * b, '']])}`, `: ${b}: y = ${poly([[k, 'x'], [d, '']])}`] }); })
+]
+});

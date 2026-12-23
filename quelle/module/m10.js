@@ -1,0 +1,51 @@
+Object.assign(BY.m10, {
+inhalt: [
+['Die Gleichung y = k · x + d', P('Eine <strong>lineare Funktion</strong> hat die Form f(x) = k·x + d. Ihr Graph ist eine Gerade.') + ul(['<strong>k (Steigung):</strong> Geht man um 1 nach rechts, ändert sich y um k. k > 0 steigend, k < 0 fallend, k = 0 waagrecht.', '<strong>d (Abschnitt auf der y-Achse):</strong> Die Gerade schneidet die y-Achse im Punkt (0 | d).']) + P('Ist d = 0, ist f eine <strong>direkte Proportion</strong>: doppeltes x, doppeltes y.') + svgKS({ x: [-2, 5], y: [-3, 8], f: [x => 2 * x - 1], pts: [[0, -1, ''], [1, 1, ''], [2, 3, '']] })],
+['Zeichnen mit dem Steigungsdreieck', Bsp('y = 1,5x + 1', ['Bei (0 | 1) beginnen.', 'Um 2 nach rechts und um 3 nach oben (denn 3 : 2 = 1,5).', 'Punkt (2 | 4) markieren und Gerade durch beide ziehen.'])],
+['Steigung aus zwei Punkten', `<p class="formel">k = ${br('y₂ − y₁', 'x₂ − x₁')}</p>` + Bsp('Durch (1 | 3) und (4 | 9)', ['k = (9 − 3) : (4 − 1) = 2', 'd: 3 = 2 · 1 + d, also d = 1', 'f(x) = 2x + 1'])],
+['Im Alltag', P('Kanuverleih: 6 € Pauschale und 2,50 € je Stunde: f(x) = 2,5x + 6. Die Pauschale ist d, der Preis je Stunde ist k. Denke immer über die Grenzen des Modells nach: Niemand mietet ein Kanu für minus zwei Stunden, und in der Nacht ist der Verleih geschlossen.')]
+],
+merke: ul(['f(x) = kx + d, Graph: Gerade.', 'k = Änderung von y, wenn x um 1 wächst.', 'd = Wert bei x = 0.', 'Gleiche Steigung → parallel.']),
+fehler: P('Die Steigung wird als Δx/Δy berechnet. Richtig: Höhenunterschied durch Breitenunterschied (y oben, x unten).'),
+eltern: 'Fragen Sie bei jeder Geraden: „Was ist der Start (d) und was die Änderung pro Schritt (k)?“',
+karten: [['In y = kx + d ist k die …', 'Steigung'], ['In y = kx + d ist d der …', 'Abschnitt auf der y-Achse'], ['k < 0: die Gerade ist …', 'fallend'], ['k = 0: die Gerade ist …', 'waagrecht'], ['Zwei Geraden mit gleichem k sind …', 'parallel'], ['Steigung durch (0|0) und (2|6)?', '3'], ['d von y = 5x − 7?', '−7'], ['d = 0 heißt …', 'direkte Proportion'], ['Die x-Stelle mit y = 0 heißt …', 'Nullstelle'], ['Das Hilfsdreieck zum Zeichnen heißt …', 'Steigungsdreieck']],
+pool: [
+F('y = 3x − 4: Gib k und d an.', [['k =', 3], ['d =', -4]], 'Die Zahl bei x ist k.'),
+F('y = 7 − 2x: Gib k und d an.', [['k =', -2], ['d =', 7]], 'Auf die Reihenfolge achten.'),
+N('Steigung durch (2 | 1) und (6 | 9)?', 2, '8 : 4.'), N('Steigung durch (1 | 7) und (3 | 1)?', -3, '−6 : 2.'), N('Steigung durch (0 | 2) und (4 | 5)?', .75, '3 : 4.'),
+F('Die Gerade mit k = 2 geht durch (3 | 10). Gib d an.', [['d =', 4]], '10 = 6 + d.'),
+N('Nullstelle von f(x) = 4x − 10?', 2.5, '4x = 10.'),
+N('Nullstelle von f(x) = −x + 6?', 6, 'x = 6.'),
+A('Welche Gerade ist fallend?', ['y = −0,5x + 3', 'y = 0,5x − 3', 'y = 3', 'y = 3x'], 'k < 0.'),
+A('Welche Gerade ist zu y = 4x + 1 parallel?', ['y = 4x − 5', 'y = −4x + 1', 'y = x + 4', 'y = 1'], 'Gleiches k.'),
+A('Welcher Term gehört zum Graphen?', ['y = x − 2', 'y = 2 − x', 'y = x + 2', 'y = −x − 2'], 'Steigend mit k = 1, Schnitt bei −2.', { svg: svgKS({ x: [-3, 5], y: [-4, 4], f: [x => x - 2] }) }),
+N('Welche Steigung hat die Gerade?', -.5, 'Um 2 nach rechts, um 1 nach unten.', { svg: svgKS({ x: [-1, 7], y: [-1, 5], f: [x => 3 - .5 * x], pts: [[0, 3, ''], [2, 2, ''], [4, 1, '']] }) }),
+F('Kanuverleih: 6 € Pauschale, 2,50 € je Stunde. Was kosten 4 Stunden?', [['Preis (€)', 16]], '2,5 · 4 + 6.'),
+N('Der Akku einer Drohne ist zu 96 % geladen und verliert je Flugminute 4 Prozentpunkte. Nach wie vielen Minuten ist er leer?', 24, '96 − 4t = 0.', { e: 'min' }),
+W('Eine lineare Funktion mit d = 0 ist eine direkte Proportion (k ≠ 0).', true, 'f(x) = kx.'),
+W('Der Graph von y = x² ist eine Gerade.', false, 'Das ist eine Parabel.'),
+W('Bei k = 3 wächst y um 3, wenn x um 1 wächst.', true, 'Definition der Steigung.'),
+Z('Ordne zu: steigend, fallend, waagrecht.', ['steigend', 'fallend', 'waagrecht'], [['y = 2x + 9', 0], ['y = −x', 1], ['y = 5', 2], ['y = 8 − 3x', 1], ['y = x/4', 0]], 'Vorzeichen von k ansehen.'),
+K('Klicke alle linearen Funktionen an.', [['y = 3x − 1', true], ['y = x²', false], ['y = 5', true], ['y = 4/x', false], ['y = x/2 + 7', true], ['y = 2ˣ', false]], 'Linear heißt: höchstens x in der ersten Potenz, nicht im Nenner oder Exponenten.'),
+S('Zeichne y = −2x + 3 in der richtigen Reihenfolge.', ['Den Punkt (0 | 3) eintragen', 'Um 1 nach rechts gehen', 'Um 2 nach unten gehen: (1 | 1)', 'Gerade durch beide Punkte zeichnen'], 'd zuerst, dann das Steigungsdreieck.'),
+O('Ein Fotolabor verlangt 3 € je Bestellung und dazu 0,20 € je Bild. Stelle die Funktion f(x) auf (x = Anzahl der Bilder) und erkläre k und d in Worten.', P('f(x) = 0,2x + 3 (x Bilder, f(x) in €). d = 3: der feste Betrag je Bestellung. k = 0,2: jedes Bild kostet 20 Cent mehr.'), ['Term', 'd als fester Betrag', 'k als Preis je Bild'], { vars: ['x', 'f', 'k', 'd'] }),
+Gr('Zeichne den Graphen von f(x) = x + 2.', [{ name: 'f', k: 1, d: 2 }]),
+Gr('Zeichne den Graphen von f(x) = −2x + 1.', [{ name: 'f', k: -2, d: 1 }]),
+Gr('Zeichne den Graphen von f(x) = 0,5x − 2.', [{ name: 'f', k: 0.5, d: -2 }]),
+Gr('Zeichne den Graphen von f(x) = 3x − 3.', [{ name: 'f', k: 3, d: -3 }]),
+Gr('Zeichne den Graphen von f(x) = −x.', [{ name: 'f', k: -1, d: 0 }]),
+Gr('Zeichne den Graphen der konstanten Funktion f(x) = 2.', [{ name: 'f', k: 0, d: 2 }]),
+Gr('Zeichne die Gerade durch P(0 | 1) mit der Steigung k = 2.', [{ name: 'g', k: 2, d: 1 }]),
+Gr('Zeichne die Gerade durch P(2 | 1) mit der Steigung k = −1.', [{ name: 'g', k: -1, d: 3 }]),
+Gr('Zeichne die Gerade mit k = −0,5 und d = 3.', [{ name: 'g', k: -0.5, d: 3 }]),
+Gr('Zeichne den Graphen von f(x) = 2x − 4 und setze die Nullstelle N.', [{ name: 'f', k: 2, d: -4 }, { name: 'N', p: [2, 0] }])
+],
+gen: [
+Gg('Gerade zeichnen', () => { const k = zpick([-3, -2, -1, 1, 2, 3, .5, -.5]), d = zi(-3, 3); return Gr(`Zeichne den Graphen von f(x) = ${poly([[k, 'x'], [d, '']])}.`, [{ name: 'f', k, d }]); }),
+Gg('Punkt und Steigung', () => { const k = zpick([-2, -1, 1, 2]), x = znz(-2, 2), y = zi(-2, 2); return Gr(`Zeichne die Gerade durch P(${fz(x)} | ${fz(y)}) mit der Steigung k = ${fz(k)}.`, [{ name: 'g', k, d: y - k * x }]); }),
+G('Steigung aus zwei Punkten', () => { const x1 = zi(-4, 3), dx = zi(1, 4), k = znz(-4, 4), y1 = zi(-6, 6), x2 = x1 + dx, y2 = y1 + k * dx; return N(`Steigung der Geraden durch (${fz(x1)} | ${fz(y1)}) und (${fz(x2)} | ${fz(y2)})`, k, '', { s: [`Δy = ${fz(y2)} − ${kl(y1)} = ${fz(y2 - y1)}`, `Δx = ${fz(x2)} − ${kl(x1)} = ${dx}`, `k = ${fz(y2 - y1)} : ${dx} = ${fz(k)}`] }); }),
+G('Gleichung aus zwei Punkten', () => { const k = znz(-4, 4), d = zi(-6, 6), x1 = zi(-3, 1), x2 = x1 + zi(1, 4), y = x => k * x + d; return F(`Die Gerade geht durch (${fz(x1)} | ${fz(y(x1))}) und (${fz(x2)} | ${fz(y(x2))}). Bestimme k und d.`, [['k =', k], ['d =', d]], '', { s: [`k = (${fz(y(x2))} − ${kl(y(x1))}) : (${fz(x2)} − ${kl(x1)}) = ${fz(k)}`, `${fz(y(x1))} = ${fz(k)} · ${kl(x1)} + d`, `d = ${fz(d)}`] }); }),
+G('Graph lesen', () => { const k = zpick([-2, -1, 1, 2, .5, -.5]), d = zi(-2, 3); return F('Lies k und d am Graphen ab.', [['k =', k], ['d =', d]], '', { svg: svgKS({ x: [-4, 4], y: [-5, 6], f: [x => k * x + d] }), s: [`Schnitt mit der y-Achse bei ${fz(d)}`, `Um 1 nach rechts ändert sich y um ${fz(k)}`] }); }),
+G('Tarif berechnen', () => { const d = zi(2, 12), k = zi(1, 9) / 2, x = zi(3, 30); return N(`Ein Verleih verlangt ${d} € Grundgebühr und ${fz(k, 2)} € je Stunde. Was kosten ${x} Stunden?`, d + k * x, '', { e: '€', s: [`f(x) = ${fz(k)}x + ${d}`, `f(${x}) = ${fz(k)} · ${x} + ${d} = ${fz(d + k * x)} €`] }); })
+]
+});
