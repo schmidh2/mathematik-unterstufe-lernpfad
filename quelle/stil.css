@@ -521,3 +521,6 @@ nav.barnav a[aria-current] { box-shadow:0 0 0 2px #fff; font-weight:700; }
 .ex .tasten { justify-content:start; }
 .tasten .taste { min-width:0; }
 .loesung:empty { display:none; }
+  .ipadtipp{margin:0 0 14px;font-size:.9rem;line-height:1.45;color:var(--ink-soft)}
+  .ipadtipp strong{color:var(--ink)}
+  @media print{.ipadtipp{display:none}}

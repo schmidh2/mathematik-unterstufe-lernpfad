@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mathe">
 <meta name="robots" content="noindex, nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; media-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Mathe-Lernpfad 4. Klasse</title>
@@ -539,6 +542,9 @@ nav.barnav a[aria-current] { box-shadow:0 0 0 2px #fff; font-weight:700; }
 .ex .tasten { justify-content:start; }
 .tasten .taste { min-width:0; }
 .loesung:empty { display:none; }
+  .ipadtipp{margin:0 0 14px;font-size:.9rem;line-height:1.45;color:var(--ink-soft)}
+  .ipadtipp strong{color:var(--ink)}
+  @media print{.ipadtipp{display:none}}
 
 </style>
 </head>
@@ -2946,6 +2952,9 @@ function home() {
     : emp ? { href: '#/thema/' + emp.id, wo: neuHier ? 'Hier geht’s los' : prog.themen[emp.id] ? `Dein bestes Ergebnis: ${pct(prog.themen[emp.id].best)} %` : 'Dein nächstes Kapitel', titel: emp.titel, knopf: neuHier ? 'Los geht’s →' : 'Weiter →' } : null;
   const n = heuteGeloest(), nb = avNaechstes(), st = sternSumme(), stMax = verf.length * 3;
   const zeile = (name, wert, anteil, extra) => h('div', { class: 'stand' }, h('p', null, h('strong', null, name), h('span', null, wert)), balken(anteil, `${name}: ${wert}`), extra ? h('p', { class: 'small' }, extra) : null);
+  /* Hinweis für das iPad; in der Web-App selbst und in eingebetteten Fenstern (z. B. Teams) entfällt er. */
+  if (!navigator.standalone && !matchMedia('(display-mode: standalone)').matches && window.self === window.top)
+    app.append(h('p', { class: 'ipadtipp' }, h('strong', null, 'Am iPad als App: '), 'In Safari auf das Teilen-Symbol tippen und „Zum Home-Bildschirm“ wählen. Am besten gleich am Anfang, denn die App speichert deinen Lernstand getrennt von Safari.'));
   app.append(h('section', { class: 'hero' }, h('div', { class: 'hero-grid' },
     h('div', null,
       h('p', { class: 'eyebrow' }, 'Mathematik · 4. Klasse AHS Unterstufe'),

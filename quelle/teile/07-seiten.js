@@ -14,6 +14,9 @@ function home() {
     : emp ? { href: '#/thema/' + emp.id, wo: neuHier ? 'Hier geht’s los' : prog.themen[emp.id] ? `Dein bestes Ergebnis: ${pct(prog.themen[emp.id].best)} %` : 'Dein nächstes Kapitel', titel: emp.titel, knopf: neuHier ? 'Los geht’s →' : 'Weiter →' } : null;
   const n = heuteGeloest(), nb = avNaechstes(), st = sternSumme(), stMax = verf.length * 3;
   const zeile = (name, wert, anteil, extra) => h('div', { class: 'stand' }, h('p', null, h('strong', null, name), h('span', null, wert)), balken(anteil, `${name}: ${wert}`), extra ? h('p', { class: 'small' }, extra) : null);
+  /* Hinweis für das iPad; in der Web-App selbst und in eingebetteten Fenstern (z. B. Teams) entfällt er. */
+  if (!navigator.standalone && !matchMedia('(display-mode: standalone)').matches && window.self === window.top)
+    app.append(h('p', { class: 'ipadtipp' }, h('strong', null, 'Am iPad als App: '), 'In Safari auf das Teilen-Symbol tippen und „Zum Home-Bildschirm“ wählen. Am besten gleich am Anfang, denn die App speichert deinen Lernstand getrennt von Safari.'));
   app.append(h('section', { class: 'hero' }, h('div', { class: 'hero-grid' },
     h('div', null,
       h('p', { class: 'eyebrow' }, 'Mathematik · 4. Klasse AHS Unterstufe'),
